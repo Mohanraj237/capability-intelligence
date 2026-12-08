@@ -1,0 +1,141 @@
+# Reference set: real capability of type 'application'.
+# Real public capability: Jan (github.com/janhq/jan), a desktop application. Values observed on
+# 2026-12-07 from the GitHub repository API, the latest GitHub release, the repository LICENSE file
+# and the README. riskTier stays 'unassessed' (Mission 3); maturity (Mission 2) and lifecycleStatus
+# (owner) are not stated by the source and are left out.
+# Why 'application': a person works inside Jan's own desktop interface (chat, model downloads,
+# assistants). It is not run as a command (tool) and not an autonomous agent.
+# GitHub reports the license as NOASSERTION; the LICENSE file itself states Apache License 2.0.
+schemaVersion: "0.1"
+id: janhq/jan
+name: Jan
+description: >-
+  Open-source desktop application for running large language models on your own computer, with
+  full control and privacy. Downloads and runs local models (Llama, Gemma, Qwen, GPT-oss and more)
+  from Hugging Face, connects to cloud models from OpenAI, Anthropic, Mistral, Groq, MiniMax and
+  others, supports custom assistants and Model Context Protocol (MCP) integration, and serves an
+  OpenAI-compatible API on localhost.
+capabilityType: application
+capabilityVersion: "0.8.8"
+source:
+  type: repository
+  url: https://github.com/janhq/jan
+  repositoryId: "679506386"
+  status: active
+  updatedAt: "2026-11-23"
+publications:
+  - kind: other
+    locator: https://github.com/janhq/jan/releases/tag/v0.8.8
+    nativeName: Jan
+    nativeVersion: v0.8.8
+    versionScheme: tag
+    updatedAt: "2026-10-28"
+  - kind: other
+    locator: https://apps.microsoft.com/detail/xpdcnfn5cpzlqb
+    nativeName: Jan (Microsoft Store)
+    versionScheme: unversioned
+  - kind: other
+    locator: https://flathub.org/apps/ai.jan.Jan
+    nativeName: ai.jan.Jan (Flathub)
+    versionScheme: unversioned
+owner:
+  name: Menlo Research
+  contact: https://github.com/janhq/jan/issues
+  affiliation: external
+license:
+  expression: Apache-2.0
+  scope: repository
+documentation: https://jan.ai/docs/desktop
+keywords:
+  - llm
+  - local-ai
+  - self-hosted
+  - desktop-app
+  - tauri
+  - mcp
+riskTier: unassessed
+lastUpdated: "2026-12-07"
+supportedUseCases:
+  - title: Run open models locally
+    description: Download and run LLMs such as Llama, Gemma, Qwen and GPT-oss from Hugging Face on your own computer.
+  - title: Use cloud models from one interface
+    description: Connect to GPT models via OpenAI, Claude models via Anthropic, Mistral, Groq, MiniMax and others.
+  - title: Serve a local OpenAI-compatible API
+    description: A local server at localhost:1337 lets other applications use the models Jan runs.
+  - title: Create specialised assistants
+    description: Custom assistants are set up for specific tasks.
+interfaces:
+  - type: ui
+    description: Desktop application for Windows, macOS and Linux.
+  - type: other
+    description: OpenAI-compatible HTTP API served locally at localhost:1337 (the README gives no OpenAPI document).
+runtime:
+  - kind: local_process
+    detail: Desktop application for Windows (x64), macOS (universal) and Linux (amd64 deb and AppImage); built with Tauri.
+setup: []
+integrations:
+  - openai
+  - anthropic
+  - mistral
+  - groq
+  - hugging-face
+dependencies: []
+limitations:
+  - Linux on Arm64 has no packaged download; the README links to an issue comment with a how-to.
+costInformation:
+  model: free
+  details: Open source under Apache License 2.0. Cloud models connected through Jan are billed by their own providers.
+provenance:
+  - field: /description
+    method: curated
+    source: Written from the GitHub repository description, the README introduction and the README Features list.
+    observedAt: "2026-12-07"
+  - field: /capabilityVersion
+    method: derived
+    basis: convention
+    source: GitHub latest release tag v0.8.8 (2026-10-28), without the 'v' prefix.
+    observedAt: "2026-12-07"
+  - field: /source/repositoryId
+    method: linked
+    source: GitHub repository API (id 679506386).
+    observedAt: "2026-12-07"
+  - field: /source/status
+    method: native
+    source: GitHub repository API (archived is false); updatedAt is the last push, 2026-11-23.
+    observedAt: "2026-12-07"
+  - field: /owner/name
+    method: native
+    source: LICENSE file ('Copyright 2025 Menlo Research') and the GitHub organisation janhq (homepage jan.ai).
+    observedAt: "2026-12-07"
+  - field: /owner/contact
+    method: curated
+    source: The repository's GitHub issue tracker, linked from the README.
+    observedAt: "2026-12-07"
+  - field: /license
+    method: native
+    source: LICENSE file in the repository root ('Licensed under the Apache License, Version 2.0'); GitHub shows NOASSERTION.
+    observedAt: "2026-12-07"
+  - field: /publications
+    method: native
+    source: README Installation section (GitHub Releases, Microsoft Store, Flathub) and the latest GitHub release.
+    observedAt: "2026-12-07"
+  - field: /interfaces
+    method: native
+    source: README Features list ('OpenAI-Compatible API - Local server at localhost:1337') and the Installation table.
+    observedAt: "2026-12-07"
+  - field: /runtime/0/detail
+    method: native
+    source: README Installation table (jan.exe, jan.dmg, jan.deb, jan.AppImage) and the repository topic 'tauri'.
+    observedAt: "2026-12-07"
+  - field: /setup
+    method: curated
+    source: The README installation is a download; no credentials or system packages are named for installing it.
+    observedAt: "2026-12-07"
+  - field: /limitations
+    method: native
+    source: README Installation table (Linux Arm64 row links to a how-to, not a download).
+    observedAt: "2026-12-07"
+  - field: /integrations
+    method: native
+    source: README Features list (Cloud Integration).
+    observedAt: "2026-12-07"

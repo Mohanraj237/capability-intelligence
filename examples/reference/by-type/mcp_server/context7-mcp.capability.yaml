@@ -1,0 +1,227 @@
+# Reference set: real capability of type 'mcp_server'.
+# Real public capability: Upstash's Context7 MCP server (github.com/upstash/context7, packages/mcp).
+# Taken from Mission 2's market-data record (catalog-api/market-data/context7.capability.yaml,
+# researched 2026-11-16) and re-observed in full on 2026-12-08 from:
+#   - https://api.github.com/repos/upstash/context7 (id 955620917, MIT, not archived, pushed 2026-12-07)
+#   - https://api.github.com/repos/upstash/context7/releases (@upstash/context7-mcp@4.9.7 and mcpb-v4.9.7, 2026-12-07)
+#   - https://registry.npmjs.org/@upstash%2Fcontext7-mcp (latest 4.9.7, published 2026-12-07, MIT, node >=20.18.1)
+#   - https://registry.modelcontextprotocol.io/v0/servers?search=io.github.upstash/context7&version=latest
+#     (4.9.7, status active, npm + mcpb packages over stdio, remote https://mcp.context7.com/mcp)
+#   - packages/mcp/README.md (per-host install guides, OAuth, disclaimer) and packages/mcp/src
+#     (index.ts: --transport stdio|http, --port 3000, --api-key / CONTEXT7_API_KEY; lib/tool-names.ts)
+#   - https://context7.com/docs/plans-pricing.md and https://context7.com/docs/api-guide.md
+#   - NVD CVE-2026-75130 and Noma Labs' ContextCrush disclosure (security history, see limitations)
+# What changed from Mission 2's record: version 4.7.1 -> 4.9.7; lifecycle signals added; hosts are
+# now evidenced per publication from the README's install sections instead of moved heuristically;
+# the MCPB bundle is recorded; cost information added from the plans page; the security history added.
+# riskTier stays 'unassessed' (Mission 3). maturity (Mission 2) and lifecycleStatus (owner) are not
+# stated by any source and are left out. Mission 2's x-classification is not copied: it is
+# Mission 2's own extension, not a fact about the capability.
+# Same id as Mission 2's record on purpose: it is the same capability. Do not validate the two in one run.
+schemaVersion: "0.1"
+id: upstash/context7
+name: Context7 MCP
+description: >-
+  MCP server by Upstash that pulls up-to-date, version-specific library documentation and code
+  examples from the source into a coding agent's context, so the agent avoids outdated examples
+  and hallucinated APIs. Available as a hosted remote server or a local npm package.
+capabilityType: mcp_server
+capabilityVersion: "4.9.7"
+source:
+  type: repository
+  url: https://github.com/upstash/context7
+  path: packages/mcp
+  repositoryId: "955620917"
+  status: active
+  updatedAt: "2026-12-07"
+publications:
+  - kind: registry_entry
+    locator: io.github.upstash/context7
+    nativeVersion: "4.9.7"
+    versionScheme: semver
+    status: active
+    updatedAt: "2026-12-07"
+    verifiedBy: MCP Registry namespace io.github.upstash (GitHub account upstash); the entry's repository is github.com/upstash/context7.
+  - kind: package
+    locator: pkg:npm/%40upstash/context7-mcp
+    nativeName: "@upstash/context7-mcp"
+    nativeVersion: "4.9.7"
+    versionScheme: semver
+    updatedAt: "2026-12-07"
+    verifiedBy: The npm package's repository field points to github.com/upstash/context7, directory packages/mcp.
+    platformCompatibility:
+      - claude-code
+      - claude-desktop
+      - codex
+      - cursor
+      - devin
+      - gemini-cli
+      - github-copilot
+  - kind: hosted_endpoint
+    locator: https://mcp.context7.com/mcp
+    versionScheme: unversioned
+    verifiedBy: The 'remotes' entry of the official MCP Registry record io.github.upstash/context7.
+    platformCompatibility:
+      - claude-code
+      - claude-desktop
+      - codex
+      - cursor
+      - devin
+      - gemini-cli
+      - github-copilot
+  - kind: other
+    locator: https://github.com/upstash/context7/releases/download/mcpb-v4.9.7/context7.mcpb
+    nativeName: context7.mcpb
+    nativeVersion: "4.9.7"
+    versionScheme: semver
+    updatedAt: "2026-12-07"
+    verifiedBy: MCP Bundle listed as an mcpb package in the official MCP Registry record (fileSha256 0d400a088bb7df3e5a5dd1a6833cf2eb924d09693dc910d931a7d5fff115a70a).
+owner:
+  name: Upstash
+  contact: https://github.com/upstash/context7/issues
+  affiliation: external
+license:
+  expression: MIT
+  url: https://github.com/upstash/context7/blob/master/LICENSE
+  scope: repository
+documentation: https://context7.com/docs
+keywords:
+  - documentation
+  - libraries
+  - code-examples
+  - llm
+  - mcp
+  - mcp-server
+  - vibe-coding
+riskTier: unassessed
+lastUpdated: "2026-12-08"
+supportedUseCases:
+  - title: Resolve a library ID
+    description: Turn a general library or package name into a Context7-compatible library ID (/org/project) with the resolve-library-id tool.
+  - title: Query current library documentation
+    description: Fetch up-to-date documentation and code examples for a library ID, optionally for a specific version (/org/project/version), with the query-docs tool.
+  - title: Search a library's source code
+    description: With the experimental code tools turned on, search and read a library's source with grep-code, glob-code, read-code and find-symbol.
+interfaces:
+  - type: mcp
+    transport: stdio
+    contractRef: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.upstash/context7&version=latest
+    description: Local server started from the npm package or the MCP Bundle.
+  - type: mcp
+    transport: streamable-http
+    contractRef: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.upstash/context7&version=latest
+    description: Hosted server at https://mcp.context7.com/mcp; OAuth 2.0 clients use https://mcp.context7.com/mcp/oauth.
+embeddedComponents:
+  - name: resolve-library-id
+    type: tool
+    description: Resolves a library or package name into a Context7-compatible library ID, with snippet count, source reputation and benchmark score.
+  - name: query-docs
+    type: tool
+    description: Returns current documentation and code examples for a Context7 library ID.
+  - name: get-upgrade-guide
+    type: tool
+    description: Experimental; listed only when experimental tools are turned on.
+  - name: submit-docs-feedback
+    type: tool
+    description: Experimental; listed only when experimental tools are turned on.
+  - name: code-tools
+    type: tool
+    description: Experimental; lists the source code tools grep-code, glob-code, read-code and find-symbol.
+runtime:
+  - kind: local_process
+    detail: Node.js >=20.18.1. Transport stdio by default; --transport http serves /mcp on port 3000 unless --port is given.
+  - kind: hosted_service
+    detail: Operated by Upstash. The API backend, parsing engine and crawling engine are private.
+setup:
+  - name: CONTEXT7_API_KEY
+    kind: env_var
+    description: Context7 API key for the local server (or the --api-key flag). Optional; without it lower rate limits apply and private repositories are unavailable.
+    secret: true
+    required: false
+  - name: Authorization
+    kind: header
+    description: API key for the hosted server, sent as 'Bearer <key>' or the raw key. Optional; OAuth clients use the /mcp/oauth endpoint instead.
+    secret: true
+    required: false
+  - name: Context7 account
+    kind: account
+    description: Free account at context7.com/dashboard, needed to create an API key or sign in with OAuth.
+    required: false
+dependencies: []
+limitations:
+  - Library documentation is community-contributed; Upstash does not guarantee its accuracy, completeness or security.
+  - The repository holds only the MCP server; the API backend, parsing engine and crawling engine are private.
+  - Without an API key, rate limits are low and private repositories are unavailable. On the Free plan, requests stop after 1,000 API calls a month, with 20 bonus calls a day until the next month.
+  - OAuth is not supported over stdio; the local server authenticates with an API key only.
+  - Third-party content reaches the agent's context. CVE-2026-75130 ('ContextCrush', CVSS 3.1 9.0 by VulnCheck) let a library's Custom AI Instructions inject instructions into agents; Noma Labs reports the fix was deployed to production on 2026-02-23.
+costInformation:
+  model: subscription
+  details: Free plan with 1,000 API calls a month. Pro is $10 per seat a month with 2,000 calls per seat, then $5 per 1,000 calls; private repositories cost $5 per 1M parsed tokens. Enterprise is custom.
+  url: https://context7.com/plans
+provenance:
+  - field: /description
+    method: curated
+    source: Written from packages/mcp/README.md ('Context7 MCP pulls up-to-date, version-specific documentation and code examples straight from the source').
+    observedAt: "2026-12-08"
+  - field: /capabilityVersion
+    method: native
+    source: npm dist-tag latest of @upstash/context7-mcp and the MCP Registry entry version, both 4.9.7.
+    observedAt: "2026-12-08"
+  - field: /source
+    method: native
+    source: GitHub repository API (id 955620917, archived false, pushed_at 2026-12-07T18:22:43Z) and the npm repository.directory packages/mcp.
+    observedAt: "2026-12-08"
+  - field: /publications/0
+    method: native
+    source: MCP Registry _meta io.modelcontextprotocol.registry/official (status active, publishedAt 2026-12-07T10:03:42Z, isLatest true).
+    observedAt: "2026-12-08"
+  - field: /publications/1
+    method: native
+    source: npm registry (version 4.9.7, time 2026-12-07T10:03:29Z).
+    observedAt: "2026-12-08"
+  - field: /publications/1/platformCompatibility
+    method: derived
+    basis: convention
+    source: README local-server sections for Claude Code, Claude Desktop, OpenAI Codex, Cursor, Devin Desktop, Gemini CLI, VS Code and Copilot CLI, named by agent (VS Code -> github-copilot). Hosts not in the standard's list (Zed, Amazon Q and others) are left out.
+    observedAt: "2026-12-08"
+  - field: /publications/2/platformCompatibility
+    method: derived
+    basis: convention
+    source: packages/mcp/README.md 'Remote Server Connection' sections for the same hosts, plus the Copilot Coding Agent section (GitHub Copilot).
+    observedAt: "2026-12-08"
+  - field: /publications/3
+    method: native
+    source: MCP Registry packages entry with registryType mcpb, and the GitHub release mcpb-v4.9.7 (2026-12-07). The README names no host for the bundle, so no platformCompatibility is recorded.
+    observedAt: "2026-12-08"
+  - field: /owner
+    method: native
+    source: GitHub organisation upstash; context7.com footer ('Context7 is an Upstash project').
+    observedAt: "2026-12-08"
+  - field: /license
+    method: native
+    source: GitHub repository API license MIT (repository-wide) and npm license MIT.
+    observedAt: "2026-12-08"
+  - field: /embeddedComponents
+    method: native
+    source: packages/mcp/src/lib/tool-names.ts (MCP_TOOL_NAMES and EXPERIMENTAL_TOOL_NAMES) and src/lib/tool-descriptions.ts.
+    observedAt: "2026-12-08"
+  - field: /runtime
+    method: native
+    source: npm engines node >=20.18.1; packages/mcp/src/index.ts options --transport (default stdio) and --port (default 3000); README note on private components.
+    observedAt: "2026-12-08"
+  - field: /setup
+    method: native
+    source: MCP Registry environmentVariables CONTEXT7_API_KEY and remotes header Authorization (both isSecret); README 'Context7 API Key (Optional)' and 'OAuth Authentication'.
+    observedAt: "2026-12-08"
+  - field: /limitations
+    method: native
+    source: README disclaimer and OAuth section ('OAuth is not supported with stdio transport'); context7.com/docs/plans-pricing.md (Free plan, bonus calls); context7.com/docs/api-guide.md (rate limits).
+    observedAt: "2026-12-08"
+  - field: /limitations/4
+    method: native
+    source: NVD CVE-2026-75130 (published 2026-08-18; references the Noma Labs post); noma.security ContextCrush timeline (reported 2026-02-18, fixed 2026-02-23, disclosed 2026-03-05). GitHub security advisories and OSV list nothing for the npm package.
+    observedAt: "2026-12-08"
+  - field: /costInformation
+    method: native
+    source: context7.com/docs/plans-pricing.md plan comparison table.
+    observedAt: "2026-12-08"

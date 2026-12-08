@@ -1,0 +1,114 @@
+# Reference set: real capability of type 'service'.
+# Real public capability: the hosted Tavily REST API (Search, Extract, Crawl, Map, Research).
+# Values observed on 2026-12-07 from docs.tavily.com (the OpenAPI document, the API credits and
+# rate-limit pages, the Help Center) and www.tavily.com/pricing. riskTier stays 'unassessed'
+# (Mission 3); maturity (Mission 2) is not stated by the source and is left out.
+# Why 'service': Tavily operates the API and adopters call it over the network at api.tavily.com;
+# they do not run it. The Tavily MCP server (tavily-ai/tavily-mcp) and langchain-tavily are
+# separate capabilities that wrap this service.
+# The OpenAPI document states version 1.0.0 as the version of the document, not of the API, so no
+# capabilityVersion is recorded.
+schemaVersion: "0.1"
+id: tavily-ai/tavily-api
+name: Tavily API
+description: >-
+  Hosted REST API that gives AI agents real-time web search, content extraction, site crawling,
+  site mapping and cited research, returned as clean, LLM-ready content instead of raw HTML.
+capabilityType: service
+source:
+  type: provider
+  url: https://docs.tavily.com
+  status: active
+publications:
+  - kind: hosted_endpoint
+    locator: https://api.tavily.com/
+    versionScheme: unversioned
+    verifiedBy: The 'servers' entry of Tavily's OpenAPI document.
+owner:
+  name: Tavily Inc.
+  contact: https://docs.tavily.com/documentation/help
+  affiliation: external
+license:
+  text: Use is governed by the Tavily Platform Terms.
+  url: https://www.tavily.com/terms
+  scope: capability
+documentation: https://docs.tavily.com
+keywords:
+  - web-search
+  - web-extraction
+  - crawl
+  - research
+riskTier: unassessed
+lastUpdated: "2026-12-07"
+supportedUseCases:
+  - title: Real-time web search for an agent
+    description: POST /search returns search results for a query; a basic search costs 1 API credit and an advanced one 2.
+  - title: Extract the content of web pages
+    description: POST /extract returns the content of given URLs.
+  - title: Crawl and map a website
+    description: POST /crawl and POST /map explore a site and return its structure.
+  - title: Run cited research tasks
+    description: POST /research starts a research task whose status and results are read with GET /research/{request_id}.
+interfaces:
+  - type: openapi
+    contractRef: https://docs.tavily.com/documentation/api-reference/openapi.json
+    description: REST API at https://api.tavily.com with bearer-token authentication.
+runtime:
+  - kind: hosted_service
+    detail: Operated by Tavily; part of the Nebius product portfolio.
+setup:
+  - name: Tavily API key
+    description: "API key obtained from the Tavily dashboard (app.tavily.com), sent in the Authorization header as a bearer token (Bearer tvly-...)."
+    kind: account
+    secret: true
+    required: true
+dependencies: []
+limitations:
+  - The free plan includes 1,000 API credits a month; when credits are used up, requests stop until they reset on the first day of the month or the plan is upgraded.
+  - Requests are limited per minute by plan, for example 100 on the free plan and 1,000 on pay-as-you-go; exceeding it returns 429.
+  - On non-paying plans, live fetching is best-effort and a search with max_age_hours can be refused with status 434 under heavy load.
+costInformation:
+  model: usage_based
+  details: Credit-based. 1,000 free credits a month; pay as you go at $0.008 per credit; monthly plans from $30 for 4,000 credits; enterprise by quote.
+  url: https://www.tavily.com/pricing
+provenance:
+  - field: /description
+    method: curated
+    source: Written from the Tavily docs index (llms.txt) and the OpenAPI document description.
+    observedAt: "2026-12-07"
+  - field: /source
+    method: curated
+    source: A hosted service has no repository; the provider's documentation site is the maintained source. Status is active because the documentation, pricing and API reference were served on the observation date.
+    observedAt: "2026-12-07"
+  - field: /publications/0
+    method: native
+    source: OpenAPI document servers entry (https://api.tavily.com/); no API version is stated.
+    observedAt: "2026-12-07"
+  - field: /owner/name
+    method: native
+    source: Footer of www.tavily.com/pricing ('Tavily Inc.').
+    observedAt: "2026-12-07"
+  - field: /owner/contact
+    method: curated
+    source: The Help Center page linked from the Tavily docs index.
+    observedAt: "2026-12-07"
+  - field: /license
+    method: native
+    source: Platform Terms link in the footer of www.tavily.com/pricing. The terms were not read in full, so no license expression is recorded.
+    observedAt: "2026-12-07"
+  - field: /interfaces
+    method: native
+    source: OpenAPI 3.0.3 document at docs.tavily.com/documentation/api-reference/openapi.json (paths /search, /extract, /crawl, /map, /research, /feedback, /usage, /logs, /org-usage).
+    observedAt: "2026-12-07"
+  - field: /setup
+    method: native
+    source: OpenAPI security scheme bearerAuth; pricing FAQ ('get your API key from the dashboard').
+    observedAt: "2026-12-07"
+  - field: /limitations
+    method: native
+    source: docs.tavily.com rate-limits page and API credits page; pricing page FAQ; search endpoint reference (status 434).
+    observedAt: "2026-12-07"
+  - field: /costInformation
+    method: native
+    source: docs.tavily.com API credits page and www.tavily.com/pricing.
+    observedAt: "2026-12-07"

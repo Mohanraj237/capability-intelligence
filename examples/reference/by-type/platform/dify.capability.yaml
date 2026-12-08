@@ -1,0 +1,134 @@
+# Reference set: real capability of type 'platform'.
+# Real public capability: Dify (github.com/langgenius/dify). Values observed on 2026-12-07 from the
+# GitHub repository API, the latest GitHub release, the repository LICENSE file and the README.
+# riskTier stays 'unassessed' (Mission 3); maturity (Mission 2) and lifecycleStatus (owner) are not
+# stated by the source and are left out.
+# Why 'platform': it is a product that hosts and runs adopters' own workflows, RAG pipelines and
+# agents, with model management and observability, deployed as Dify Cloud or self-hosted. It is not
+# code you import (framework).
+# GitHub reports the license as NOASSERTION: it is a modified Apache License 2.0 with extra
+# conditions, so it has no SPDX identifier and is recorded as a LicenseRef.
+schemaVersion: "0.1"
+id: langgenius/dify
+name: Dify
+description: >-
+  Open-source LLM application development platform. Combines an AI workflow canvas, a RAG
+  pipeline, agent capabilities, model management and observability, so that teams go from
+  prototype to production on one collaborative workspace, deployed on Dify Cloud, in a VPC or
+  self-hosted.
+capabilityType: platform
+capabilityVersion: "1.20.0"
+source:
+  type: repository
+  url: https://github.com/langgenius/dify
+  repositoryId: "626805178"
+  status: active
+  updatedAt: "2026-12-07"
+publications:
+  - kind: repository
+    locator: https://github.com/langgenius/dify/tree/1.20.0
+    nativeVersion: "1.20.0"
+    versionScheme: semver
+    updatedAt: "2026-11-18"
+    verifiedBy: GitHub latest release 1.20.0; the README starts the self-hosted server from docker/docker-compose.yaml in this repository.
+  - kind: hosted_endpoint
+    locator: https://cloud.dify.ai
+    versionScheme: unversioned
+    verifiedBy: Linked as 'Dify Cloud' at the top of the repository README.
+owner:
+  name: LangGenius
+  contact: https://github.com/langgenius/dify/issues
+  affiliation: external
+license:
+  expression: LicenseRef-Dify-Open-Source-License
+  url: https://github.com/langgenius/dify/blob/main/LICENSE
+  scope: repository
+documentation: https://docs.dify.ai
+keywords:
+  - llm
+  - workflow
+  - rag
+  - agent
+  - low-code
+  - mcp
+riskTier: unassessed
+lastUpdated: "2026-12-07"
+supportedUseCases:
+  - title: Build and test AI workflows on a visual canvas
+    description: The README's first key feature; workflows combine the model, RAG and agent features.
+  - title: Manage models from many providers
+    description: Integrates hundreds of proprietary and open-source LLMs from dozens of inference providers and self-hosted solutions, including any OpenAI API-compatible model.
+  - title: Observe LLM applications
+    description: Observability features, including integrations with Opik, Langfuse and Arize Phoenix.
+interfaces:
+  - type: ui
+    description: Web console; after self-hosting, the initial setup is completed at http://localhost/install.
+runtime:
+  - kind: container
+    detail: Self-hosted with Docker Compose from the docker directory of the repository; needs at least 2 CPU cores and 4 GiB RAM.
+  - kind: hosted_service
+    detail: Dify Cloud at cloud.dify.ai, operated by the vendor.
+setup:
+  - name: Docker with Docker Compose v2.35.0 or later
+    description: Docker with a running daemon is required to start the server.
+    kind: software
+    required: true
+  - name: OpenSSL
+    description: Used to generate the sandbox auth token with `openssl rand -hex 32`.
+    kind: software
+    required: true
+  - name: DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN
+    description: Set in docker/.env to the value generated with `openssl rand -hex 32` for a new deployment.
+    kind: env_var
+    secret: true
+    required: true
+dependencies: []
+limitations:
+  - Operating a multi-tenant environment (one tenant is one workspace) from the source code needs a commercial licence from the producer.
+  - The logo and copyright information in the Dify console and applications may not be removed or modified when using its frontend, unless a commercial licence is obtained.
+  - Minimum system requirements for self-hosting are 2 CPU cores and 4 GiB of RAM.
+provenance:
+  - field: /description
+    method: curated
+    source: Written from the GitHub repository description and the README introduction.
+    observedAt: "2026-12-07"
+  - field: /capabilityVersion
+    method: native
+    source: GitHub latest release 1.20.0 (2026-11-18).
+    observedAt: "2026-12-07"
+  - field: /source/repositoryId
+    method: linked
+    source: GitHub repository API (id 626805178).
+    observedAt: "2026-12-07"
+  - field: /source/status
+    method: native
+    source: GitHub repository API (archived is false); updatedAt is the last push, 2026-12-07.
+    observedAt: "2026-12-07"
+  - field: /owner/name
+    method: native
+    source: GitHub organisation langgenius (name 'LangGenius', homepage dify.ai).
+    observedAt: "2026-12-07"
+  - field: /owner/contact
+    method: curated
+    source: The repository's GitHub issue tracker.
+    observedAt: "2026-12-07"
+  - field: /license
+    method: native
+    source: LICENSE file ('Dify is licensed under a modified version of the Apache License 2.0, with the following additional conditions'); GitHub shows NOASSERTION. It is not on the SPDX License List.
+    observedAt: "2026-12-07"
+  - field: /publications
+    method: native
+    source: README (Dify Cloud link; Docker Compose start of the self-hosted server) and the latest GitHub release.
+    observedAt: "2026-12-07"
+  - field: /runtime
+    method: native
+    source: README Quick start (minimum system requirements, Docker Compose) and the Dify Cloud link.
+    observedAt: "2026-12-07"
+  - field: /setup
+    method: native
+    source: README Quick start (Docker, Docker Compose v2.35.0 or later, OpenSSL, DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN in .env).
+    observedAt: "2026-12-07"
+  - field: /limitations
+    method: native
+    source: LICENSE additional conditions 1a (multi-tenant service) and 1b (logo and copyright); README minimum system requirements.
+    observedAt: "2026-12-07"
